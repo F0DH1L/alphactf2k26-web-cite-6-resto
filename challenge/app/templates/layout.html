@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ html_lang }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title><style>
+body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f7f5f2; color:#222; }
+.header { background:#3f6b4f; color:#fff; padding:14px 24px; border-bottom:4px solid #2f533d; }
+.header .inner { max-width:960px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
+.brand { font-size:24px; font-weight:bold; }
+.brand span { font-weight:normal; font-size:14px; margin-left:10px; color:#e4efe7; }
+.nav a { color:#fff; text-decoration:none; margin-left:18px; font-size:14px; }
+.nav a:hover { text-decoration:underline; }
+.wrap { max-width:960px; margin:24px auto; padding:0 16px; }
+.box { background:#fff; border:1px solid #d8d2c8; padding:24px; margin-bottom:20px; }
+h1 { margin:0 0 12px; font-size:28px; color:#2f533d; }
+h2 { margin:0 0 12px; font-size:20px; color:#2f533d; }
+p { line-height:1.5; margin:0 0 12px; }
+label { display:block; margin:12px 0 4px; font-size:14px; font-weight:bold; }
+input[type=text], input[type=password], input[type=date], select, textarea { width:100%; max-width:360px; padding:8px; border:1px solid #999; font-size:14px; font-family:inherit; }
+textarea { max-width:520px; min-height:90px; }
+button, .btn { display:inline-block; margin-top:16px; padding:9px 18px; background:#3f6b4f; color:#fff; border:1px solid #2f533d; font-size:14px; cursor:pointer; text-decoration:none; }
+button:hover, .btn:hover { background:#2f533d; }
+.note { background:#f0f6f2; border:1px solid #cfe0d4; padding:10px 12px; font-size:14px; margin-top:16px; }
+table { width:100%; border-collapse:collapse; margin-top:12px; }
+th, td { text-align:left; padding:10px 8px; border-bottom:1px solid #e1ddd6; font-size:14px; vertical-align:top; }
+th { background:#f3f1ed; color:#333; }
+.footer { max-width:960px; margin:0 auto; padding:16px; font-size:12px; color:#666; border-top:1px solid #d8d2c8; }
+.small { color:#666; font-size:13px; }
+</style></head>
+<body>
+<div class="header"><div class="inner"><div class="brand">Cite 6 Resto <span>{{ subtitle }}</span></div><div class="nav">
+{% if lang == 'fr' %}
+<a href="/fr/">Accueil</a><a href="/fr/menu">Menu</a>{% if user %}<a href="/dashboard">Mes réservations</a><a href="/feedback">Avis</a><a href="/logout">Déconnexion</a>{% else %}<a href="/login">Connexion</a><a href="/register">Inscription</a>{% endif %}<a href="/" style="margin-left:18px;font-size:12px;opacity:.9;">EN</a>
+{% else %}
+<a href="/">Home</a><a href="/menu">Menu</a>{% if user %}<a href="/dashboard">My reservations</a><a href="/feedback">Feedback</a><a href="/logout">Sign out</a>{% else %}<a href="/login">Sign in</a><a href="/register">Register</a>{% endif %}<a href="/fr/" style="margin-left:18px;font-size:12px;opacity:.9;">FR</a>
+{% endif %}
+{% if user %}<span style="font-size:13px;color:#e4efe7;margin-left:18px;">{% if lang == 'fr' %}Connecté : {% else %}Signed in as {% endif %}{{ user.username }}</span>{% endif %}
+</div></div></div>
+<div class="wrap">{{ body|safe }}</div>
+<div class="footer">{{ footer }}</div>
+</body></html>

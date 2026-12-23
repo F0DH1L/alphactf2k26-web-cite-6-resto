@@ -1,0 +1,85 @@
+services:
+  app:
+    build:
+      context: ./app
+    environment:
+      PORT: "8000"
+      DB_PATH: "/data/app.db"
+      STAFF_PORTAL_URL: "http://localhost:9092/"
+      PROXY_HOST: "edge"
+      PROXY_PORT: "8081"
+      BOT_INTERVAL: "5"
+      BOT_AUTHORITY: "resto.cite6.local"
+      APP_BOOTSTRAP_URL: "http://127.0.0.1:8000/internal/bootstrap"
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - app_data:/data
+    networks: [ctf]
+
+  nginx:
+    build:
+      context: ./nginx
+    depends_on:
+      - app
+      - staff
+    networks: [ctf]
+
+  edge:
+    build:
+      context: ./edge
+    environment:
+      LISTEN_HOST: "0.0.0.0"
+      LISTEN_PORT: "8081"
+      UPSTREAM_HOST: "nginx"
+      UPSTREAM_PORT: "8080"
+    depends_on:
+      - nginx
+    networks: [ctf]
+
+  tls:
+    build:
+      context: ./tls
+    depends_on:
+      - edge
+    ports:
+      - "9305:8443"
+    networks: [ctf]
+
+  staff:
+    build:
+      context: ./staff
+    environment:
+      PORT: "8002"
+      FLAG: "Alphactf{fake_flag}"
+      DB_PATH: "/data/stage2.db"
+      STAGE1_BOOTSTRAP_URL: "http://app:8000/internal/bootstrap"
+      ALLOWED_URL_SUFFIXES: "127.0.0.1,localhost,nginx"
+      BOOTSTRAP_FILE: "/data/bootstrap.json"
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - staff_data:/data
+    ports:
+      - "9092:8002"
+    networks: [ctf]
+
+  bot:
+    build:
+      context: ./bot
+    environment:
+      APP_URL: "http://staff:8002"
+      BOOTSTRAP_FILE: "/data/bootstrap.json"
+      POLL_INTERVAL: "5"
+      FLAG: "Alphactf{fake_flag}"
+    volumes:
+      - staff_data:/data:ro
+    depends_on:
+      - staff
+      - nginx
+    networks: [ctf]
+
+networks:
+  ctf:
+
+volumes:
+  app_data:
+  staff_data:

@@ -1,0 +1,10 @@
+<div class="box" style="max-width:420px;">
+  <h1>Staff sign in</h1>
+  <form method="post" action="/login">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="return_to" value="{{ return_to }}">
+    <label>Username</label><input name="username">
+    <label>Password</label><input name="password" type="password">
+    <button type="submit">Sign in</button>
+  </form>
+</div>

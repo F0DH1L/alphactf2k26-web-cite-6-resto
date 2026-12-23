@@ -1,0 +1,18 @@
+<div class="box" style="max-width:420px;">
+  <h1>Sign in</h1>
+  <p>Sign in to reserve meals and manage your reservations.</p>
+  <form method="post" action="/login">
+    <label>Username</label><input type="text" name="username">
+    <label>Password</label><input type="password" name="password">
+    <button type="submit">Sign in</button>
+  </form>
+  <p class="small">No account? <a href="/register">Create one</a>.</p>
+</div>
+<div class="box" style="max-width:420px;">
+  <h2>Staff access</h2>
+  <p>Staff and service accounts can sign in with an access token.</p>
+  <form method="post" action="/login/token">
+    <label>Access token</label><input type="text" name="token">
+    <button type="submit">Sign in with token</button>
+  </form>
+</div>

@@ -1,0 +1,29 @@
+<div class="box">
+  <h1>My reservations</h1>
+  <p>Welcome, {{ user.username }}. Reserve your meal for the dining hall.</p>
+  <form method="post" action="/reserve">
+    <label>Day</label><input type="date" name="day" required>
+    <label>Meal</label><select name="meal"><option>Lunch</option><option>Dinner</option></select>
+    <label>Note (optional)</label><input type="text" name="note" maxlength="120" placeholder="Allergy, no sauce, etc.">
+    <button type="submit">Reserve meal</button>
+  </form>
+</div>
+{% if user.role == 'admin' %}
+<div class="box">
+  <h2>Staff tools</h2>
+  <p>Internal services available for staff accounts.</p>
+  <table><tr><th>Service</th><th>Description</th><th>Link</th></tr>
+    <tr><td>Staff administration portal</td><td>Manage support tickets and staff access.</td><td>{% if staff_portal_url %}<a href="{{ staff_portal_url }}">Open portal</a>{% else %}<span class="small">Available on the staff portal service.</span>{% endif %}</td></tr>
+  </table>
+</div>
+{% endif %}
+<div class="box">
+  <h2>Reservation history</h2>
+  <table><tr><th>Day</th><th>Meal</th><th>Note</th><th>Status</th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.day }}</td><td>{{ r.meal }}</td><td>{{ r.note }}</td><td>{{ r.status }}</td></tr>
+    {% else %}
+    <tr><td colspan="4">No reservations yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>

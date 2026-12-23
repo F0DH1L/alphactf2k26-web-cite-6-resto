@@ -1,0 +1,41 @@
+<div class="box">
+  <h1>Support console</h1>
+  <p>Token accepted.</p>
+  <table><tr><th>Scopes</th><td>{{ scopes|join(', ') }}</td></tr></table>
+</div>
+<div class="box">
+  <h2>Create ticket</h2>
+  <form method="post" action="/tickets">
+    <input type="hidden" name="token" value="{{ token }}">
+    <label>Title</label><input name="title" placeholder="Reservation issue">
+    <label>Details</label><textarea name="body" rows="4" placeholder="Describe the issue"></textarea>
+    <button type="submit">Create ticket</button>
+  </form>
+  <p class="small">Staff review bot checks submitted tickets.</p>
+</div>
+<div class="box">
+  <h2>Your tickets</h2>
+  <table><tr><th>ID</th><th>Title</th><th>Status</th><th>Action</th></tr>
+    {% for t in tickets %}
+    <tr>
+      <td>#{{ t.id }}</td><td>{{ t.title }}</td><td>{{ t.status }}</td>
+      <td><form method="post" action="/reviews/submit" style="margin:0"><input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="id" value="{{ t.id }}"><button type="submit">Submit for review</button></form></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="small">No tickets yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="box">
+  <h2>Ticket API</h2>
+  <p class="small">Use <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+  <table>
+    <tr><th>POST /tickets</th><td>Create ticket. JSON: <code>{"title":"...","body":"..."}</code></td></tr>
+    <tr><th>POST /reviews/submit</th><td>Submit ticket for review. JSON/form: <code>{"id":"&lt;ticket id&gt;"}</code></td></tr>
+    <tr><th>GET /tickets</th><td>List submitted tickets</td></tr>
+  </table>
+</div>
+<div class="box">
+  <h2>Related service</h2>
+  <p class="small">Reservation status page is available on the reservation portal (<code>/status/?msg=...</code>).</p>
+</div>

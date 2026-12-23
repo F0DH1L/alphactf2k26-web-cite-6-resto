@@ -1,0 +1,9 @@
+<div class="box"><h1>Staff dashboard</h1><p>Welcome, {{ user.username }}.</p></div>
+<div class="box"><h2>Tickets</h2>
+<table><tr><th>ID</th><th>Title</th><th>Status</th><th>URL</th></tr>
+  {% for t in tickets %}
+  <tr><td>{{ t.id }}</td><td>{{ t.title }}</td><td>{{ t.status }}</td><td><code>{{ (t.url or '')[:80] }}</code></td></tr>
+  {% else %}
+  <tr><td colspan="4" class="small">No tickets.</td></tr>
+  {% endfor %}
+</table></div>

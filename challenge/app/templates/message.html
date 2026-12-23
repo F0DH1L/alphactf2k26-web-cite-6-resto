@@ -1,0 +1,5 @@
+<div class="box" style="max-width:420px;">
+  <h1>{% if error %}Error{% else %}Notice{% endif %}</h1>
+  <p style="color:#a00;">{{ error or message }}</p>
+  {% if back_url %}<p><a class="btn" href="{{ back_url }}">Try again</a></p>{% endif %}
+</div>
